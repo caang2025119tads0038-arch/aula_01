@@ -8,7 +8,7 @@ class ProductListPage extends StatelessWidget {
   const ProductListPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) { 
     return BlocProvider(
       create: (BuildContext context) => ProductListBloc(),
       child: Scaffold(

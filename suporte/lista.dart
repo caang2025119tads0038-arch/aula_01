@@ -4,5 +4,5 @@ void main(List<String> args) {
   nomes.length; // quantidade de elementoss
   nomes.isEmpty; // verificar se está vazia
   nomes.isNotEmpty; // verificar se não está vazia
-  List<int> idades = [10, 25, 64];
+  // List<int> idades = [10, 25, 64];
 }
