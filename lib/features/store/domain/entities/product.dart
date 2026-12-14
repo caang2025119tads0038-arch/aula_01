@@ -1,5 +1,5 @@
 class Product {
-  String identifier;
+  int identifier;
   String name;
   String category;
   double price;

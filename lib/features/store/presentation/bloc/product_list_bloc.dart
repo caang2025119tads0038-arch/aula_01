@@ -8,9 +8,9 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
   final ProductRepository produtctRepo = ProductRepository();
   ProductListBloc() : super(ProductListLoading()) {
     on<ProductListInitialize>((event, emit) async {
-      List<Product> data = produtctRepo.getAll();
+      List<Product> data = await produtctRepo.getAll();
       if (data.isNotEmpty) {
-        await Future.delayed(Duration(seconds: 3));
+        // await Future.delayed(Duration(seconds: 3));
         emit(ProductListSucess(products: data));
       } else {
         await Future.delayed(Duration(seconds: 3));

@@ -8,11 +8,16 @@ class ProductListPage extends StatelessWidget {
   const ProductListPage({super.key});
 
   @override
-  Widget build(BuildContext context) { 
+  Widget build(BuildContext context) {
     return BlocProvider(
       create: (BuildContext context) => ProductListBloc(),
       child: Scaffold(
-        appBar: AppBar(title: Text('Produtos')),
+        appBar: AppBar(
+          title: Text('Produtos'),
+          backgroundColor: Colors.indigoAccent,
+          foregroundColor: Colors.white,
+          elevation: 2,
+        ),
         body: BlocBuilder<ProductListBloc, ProductListState>(
           builder: (context, state) {
             if (state is ProductListSucess) {
@@ -20,16 +25,29 @@ class ProductListPage extends StatelessWidget {
                 itemCount: state.products.length,
                 itemBuilder: (BuildContext context, int i) {
                   Product product = state.products[i];
-                  return ListTile(
-                    title: Text(product.name),
-                    subtitle: Text('${product.category} - ${product.identifier}'),
-                    leading: Image.network(product.url),
-                    trailing: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                      children: [
-                        Text('R\$ ${product.price}'),
-                        Text('⭐ ${product.rating}')
-                      ],
+                  return Card(
+                    elevation: 0.5,
+                    child: ListTile(
+                      title: Text(product.name),
+                      subtitle: Text(
+                        '${product.category} - ${product.identifier}',
+                      ),
+                      leading: Image.network(product.url),
+                      trailing: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          Text('R\$ ${product.price}'),
+                          SizedBox(width: 4),
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.star_rounded),
+                              SizedBox(width: 2),
+                              Text('${product.rating}'),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   );
                 },
