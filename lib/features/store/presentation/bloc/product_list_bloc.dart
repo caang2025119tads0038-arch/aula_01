@@ -6,17 +6,31 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
   final ProductRepository produtctRepo = ProductRepository();
+  List<Product> data = [];
+  bool ordemCrescente = true;
+
   ProductListBloc() : super(ProductListLoading()) {
     on<ProductListInitialize>((event, emit) async {
-      List<Product> data = await produtctRepo.getAll();
-      if (data.isNotEmpty) {
-        // await Future.delayed(Duration(seconds: 3));
+      try {
+        data = await produtctRepo.getAll();
         emit(ProductListSucess(products: data));
-      } else {
-        await Future.delayed(Duration(seconds: 3));
+      } catch (e) {
         emit(ProdctListFailure(message: 'Algo deu errado...'));
       }
     });
+
+    on<ProductListChangeSort>((event, emit) {
+      try {
+        ordemCrescente = !ordemCrescente;
+        data.sort(
+          (a, b) => a.price.compareTo(b.price) * (ordemCrescente ? 1 : -1),
+        );
+        emit(ProductListSucess(products: data));
+      } catch (e) {
+        emit(ProdctListFailure(message: 'Ocorreu um erro...'));
+      }
+    });
+
     add(ProductListInitialize());
   }
 }

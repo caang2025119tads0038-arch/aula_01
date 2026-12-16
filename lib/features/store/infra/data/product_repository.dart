@@ -23,6 +23,8 @@ class ProductRepository {
         );
         produtos.add(prod);
       }
+    } else {
+      throw Exception();
     }
 
     return produtos;
