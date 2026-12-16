@@ -31,6 +31,16 @@ class ProductListBloc extends Bloc<ProductListEvent, ProductListState> {
       }
     });
 
+    on<ProductListSearch>((event, emit) async {
+      emit(ProductListLoading());
+      try {
+        data = await produtctRepo.search(text: event.text);
+        emit(ProductListSucess(products: data));
+      } catch (e) {
+        emit(ProdctListFailure(message: 'Ocorreu um erro...'));
+      }
+    });
+
     add(ProductListInitialize());
   }
 }
